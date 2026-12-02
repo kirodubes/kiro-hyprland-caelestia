@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.12.02
+
+### What Changed
+- **mako works again in the other editions on a machine with Caelestia installed.** The `mako.service` drop-in that
+  keeps mako out of this edition used `pgrep -f` with a plain pattern, and that pattern also matched the drop-in's own
+  `sh -c` line. The condition was therefore always true: mako was refused in every session of that user, including
+  the waybar editions that need it.
+
+### Technical Details
+- `pgrep -f "[k]iro-hyprland-caelestia/hyprland[.]lua"`: the brackets keep the regex from matching its own text. No backslash,
+  since systemd parses escapes in Exec lines. Proven from a script file (plain pattern: exit 1 without Hyprland;
+  bracket pattern: 0 without, 1 with a process carrying the config path) and on riker in Hyprland DMS + Niri DMS
+  sessions with the same pattern for kiro-hyprland-dms.
+
+### Files Modified
+- `usr/lib/systemd/user/mako.service.d/kiro-hyprland-caelestia.conf`
+
 ## 2026.11.13
 
 ### What Changed
