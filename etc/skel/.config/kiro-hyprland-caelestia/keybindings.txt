@@ -16,6 +16,7 @@
   super + shift + M       Spotify
   super + ctrl + shift + A  AI agent (claude in your terminal)
   super + D               App launcher (Caelestia)
+  super + shift + D       App launcher (Caelestia)
   super + Space           App launcher (Caelestia)
   super + ctrl + Return   App launcher (Caelestia)
   super + S               Dashboard (Caelestia)

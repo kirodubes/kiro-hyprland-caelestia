@@ -279,7 +279,8 @@ on_start("caelestia shell -d")
 -- First login only: the Kiro wallpaper + a scheme that follows it.
 on_start("~/.config/kiro-hyprland-caelestia/scripts/firstrun-wallpaper.sh")
 -- Variety changes wallpapers (Alt + N/P/T/F); its set_wallpaper_kiro hands each one to `caelestia wallpaper`.
-on_start("variety")
+-- It starts from ~/.config/autostart (uwsm runs that folder). Never on_start it too: a second start while it runs
+-- opens its Preferences window at every login.
 -- Live ISO only: auto-launch the installer. archiso-gated; kiro_final strips this line on install.
 -- Wrapped in `sh -c` because hl.exec_cmd execs argv directly (no shell) — the `[ ]` test and `&&`
 -- need a real shell to be interpreted; a bare string would just try to exec a binary named "[".
@@ -305,6 +306,7 @@ bind(mod .. " + SHIFT + B",      "Browser",           run(browser))
 bind(mod .. " + SHIFT + M",      "Spotify",           run("spotify"))
 bind(mod .. " + CTRL + SHIFT + A", "AI agent",        run(term .. " -e claude"))
 bind(mod .. " + D",              "App launcher",      launcher)
+bind(mod .. " + SHIFT + D",      "App launcher",      launcher)
 bind(mod .. " + Space",          "App launcher",      launcher)
 bind(mod .. " + CTRL + Return",  "App launcher",      launcher)
 bind(mod .. " + S",              "Dashboard",         controlcenter)

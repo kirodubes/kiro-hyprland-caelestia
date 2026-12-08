@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.08
+
+### What Changed
+- **Config folder created at login** when it is missing (a desktop installed after the user was made never got it from skel), through kiro-seed-config from kiro-system-files.
+- **No Variety settings window at login**: Variety starts once, from the autostart folder.
+- Super+Shift+D opens the app launcher too.
+
+### Technical Details
+- Promoted from the testing twin kiro-hyprland-caelestia-nemesis (51aefdb): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/kiro-hyprland-caelestia/hyprland.lua`
+- `etc/skel/.config/kiro-hyprland-caelestia/keybindings.txt`
+- `usr/bin/kiro-hyprland-caelestia-session`
+
 ## 2026.12.02
 
 ### What Changed
