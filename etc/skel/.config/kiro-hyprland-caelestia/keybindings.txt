@@ -144,6 +144,7 @@
   super + shift + W       Random Kiro wallpaper (picker: type >wallpaper in the launcher)
   super + Escape          Kill mode
   super + ctrl + S        Show keybindings
+  super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   super + K               Show keybindings
   ctrl + alt + K          Logout menu
   super + shift + R       Reload Hyprland
