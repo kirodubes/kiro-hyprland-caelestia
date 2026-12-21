@@ -104,7 +104,6 @@
 ── 4. Layout & Tiling ─────────────────────────────────────────────────────────
   super + J               Toggle split
   super + I               Add master
-  super + ctrl + Space    Swap with master
 
 ── 6. Multimedia & Hardware ───────────────────────────────────────────────────
   XF86AudioRaiseVolume    Volume up
@@ -129,6 +128,7 @@
   alt + shift + P         Previous wallpaper
   alt + shift + T         Trash wallpaper
   alt + shift + F         Favorite wallpaper
+  super + ctrl + Space    Wallpaper selector
   ctrl + ctrl             Switch keyboard layout (left + right Ctrl)
 
 ── 7. Screenshots ─────────────────────────────────────────────────────────────

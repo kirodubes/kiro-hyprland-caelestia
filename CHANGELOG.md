@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.21
+
+### What Changed
+- **Super+Ctrl+Space opens the Variety wallpaper selector**, the same key as on ohmychadwm, every X11 TWM
+  and the full desktops (Erik: "should be on all wayland"). Alt+W no longer opens it: Super+Ctrl+Space is the
+  only selector key now. Ctrl+Alt+W (fastfetch-tweak-tool) is unchanged.
+- Caelestia had no Variety selector key yet. Super+Ctrl+Space was "Swap with master"; that key is gone, not moved (Erik).
+
+### Files Modified
+- `etc/skel/.config/kiro-hyprland-caelestia/hyprland.lua`
+- `etc/skel/.config/kiro-hyprland-caelestia/keybindings.txt`
+
 ## 2026.12.20
 
 ### What Changed

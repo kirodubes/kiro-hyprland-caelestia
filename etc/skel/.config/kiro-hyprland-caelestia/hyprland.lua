@@ -382,7 +382,6 @@ bind(mod .. " + G",             "Toggle group",    hl.dsp.group.toggle())
 
 -- Master layout
 bind(mod .. " + I",             "Add master",       hl.dsp.layout("addmaster"))
-bind(mod .. " + CTRL + Space",  "Swap with master", hl.dsp.layout("swapwithmaster"))
 
 -- Groups — pull the focused window into the group in that direction, creating one if needed (0.55+)
 bind(mod .. " + CTRL + left",  "Into group left",  hl.dsp.window.move({ into_or_create_group = "l" }))
@@ -462,6 +461,7 @@ bind("ALT + SHIFT + n", "Variety --next", run("variety -n"))
 bind("ALT + SHIFT + p", "Variety --previous", run("variety -p"))
 bind("ALT + SHIFT + t", "Variety --trash", run("variety -t"))
 bind("ALT + SHIFT + f", "Variety --favorite", run("variety -f"))
+bind(mod .. " + CTRL + Space", "Variety wallpaper selector", run("variety --selector"))
 
 -- ── Appearance overrides (keep these lines LAST) ─────────────────────────────
 -- Kirotux Hyprland Premium writes your look to appearance.lua in this folder; it only
