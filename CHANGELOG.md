@@ -2,6 +2,15 @@
 
 ## 2026.12.28
 
+### New Bluetooth headsets are remembered
+
+- **What Changed:** a headset you pair is still known after a restart. Until now it paired, but its key was not saved. Existing users get this with
+  the update, at their next login.
+- **Technical Details:** without a Bluetooth agent the adapter is not pairable, and BlueZ then pairs without storing the key (`Bonded: no`). Caelestia has
+  no agent, so the session keeps `bluetoothctl --agent NoInputNoOutput` running. A single `bluetoothctl pairable on` at login is not enough: it is lost when
+  the adapter is plugged in again. Tested on riker with a Bose QC35 II.
+- **Files Modified:** `hyprland.lua`, `CHANGELOG.md`
+
 ### Updates now reach people who already use this edition
 
 - **What Changed:** a new key or a fix in Kiro's Hyprland config reaches existing users with the package update, at their next login.

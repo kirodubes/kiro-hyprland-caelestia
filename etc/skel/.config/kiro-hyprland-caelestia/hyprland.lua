@@ -270,6 +270,9 @@ on_start("~/.config/kiro-hyprland-caelestia/scripts/import-gsettings.sh")
 on_start("kiro-kvantum-default")   -- Qt: KvGnomeDark (matches adw-gtk3-dark) unless the user picked an installed Kvantum theme
 -- Polkit agent: Caelestia has none of its own.
 on_start("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+-- Bluetooth agent: Caelestia has none of its own, and without one the adapter is not pairable: a new headset
+-- pairs, but its key is not saved. Kept running (sleep holds its input open), so an adapter plugged in later works too.
+on_start("sh -c 'sleep infinity | bluetoothctl --agent NoInputNoOutput >/dev/null 2>&1'")
 -- Clipboard history for `caelestia clipboard` (SUPER + ALT + V).
 on_start("wl-paste --type text --watch cliphist store")
 on_start("wl-paste --type image --watch cliphist store")
