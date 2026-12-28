@@ -24,11 +24,98 @@
 #   so a crashed or hung compositor can be recovered; Hyprland 0.56 warns when
 #   it is launched without it. `-e -D Hyprland` keeps XDG_CURRENT_DESKTOP=Hyprland
 #   so the portals still pick the Hyprland backend.
+#   Layered defaults: before the launch, a hyprland.lua that is still exactly as
+#   Kiro shipped it is swapped for a short loader that reads Kiro's defaults from
+#   the package's read-only copy in /usr/share/kiro/kiro-hyprland-caelestia/, so package
+#   updates reach this user. The old file is kept in .kiro-before-layered-<date>/.
+#   A config the user has edited is left alone, with a note (LAYERED-DEFAULTS.txt).
+#   The swap runs here, as the user, at every login (not in a pacman hook), so it
+#   reaches every user on the machine. It can never stop the session: any failure
+#   leaves the config as it was and the launch below still runs.
 #####################################################################
 
 # A user made before this edition was installed has no config folder, and Hyprland refuses a --config path that
 # does not exist: the login fell back to the greeter. kiro-seed-config (kiro-system-files) copies the folder from
 # /etc/skel when it is missing; guarded, since this package does not depend on kiro-system-files.
 [ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/kiro-hyprland-caelestia .config/caelestia || true
+
+config_dir="$HOME/.config/kiro-hyprland-caelestia"
+share=/usr/share/kiro-hyprland-caelestia
+golden=/usr/share/kiro/kiro-hyprland-caelestia/kiro-hyprland-caelestia
+
+shipped() {
+	sum=$(sha256sum < "$1" 2>/dev/null) || return 1
+	grep -qx "${sum%% *}" "$share/shipped-hashes.txt"
+}
+
+layered() {
+	[ "$(head -n 1 "$config_dir/hyprland.lua" 2>/dev/null)" = "-- kiro-layered-loader" ]
+}
+
+# Copy next to the target first, so a full disk never leaves half a file.
+replace() {
+	cp "$1" "$2.new" && mv -f "$2.new" "$2" || { rm -f "$2.new"; return 1; }
+}
+
+layer_defaults() {
+	[ -f "$config_dir/hyprland.lua" ] && [ -f "$share/loader.lua" ] && [ -f "$share/shipped-hashes.txt" ] \
+		&& [ -f "$golden/hyprland.lua" ] || return 0
+
+	# Already layered: only an older, unedited loader is brought up to date (loader fixes reach users too).
+	if layered; then
+		cmp -s "$share/loader.lua" "$config_dir/hyprland.lua" || [ -L "$config_dir/hyprland.lua" ] \
+			|| ! shipped "$config_dir/hyprland.lua" || replace "$share/loader.lua" "$config_dir/hyprland.lua"
+		return 0
+	fi
+
+	# A link means the user manages the file (a dotfiles setup): never replace it.
+	if [ -L "$config_dir/hyprland.lua" ] || ! shipped "$config_dir/hyprland.lua"; then
+		[ -e "$config_dir/LAYERED-DEFAULTS.txt" ] && return 0
+		cat > "$config_dir/LAYERED-DEFAULTS.txt" <<-EOF
+		Kiro can load its Hyprland defaults straight from the package, so that
+		updates (new keys, fixes) reach you without copying files. This folder was
+		left as it is, because your hyprland.lua differs from what Kiro shipped
+		(or is a link).
+
+		To switch:
+		1. Put your own changes in custom.lua in this folder. To change a key,
+		   hl.unbind it first. Examples:
+		   $golden/custom.lua
+		2. Keep a copy of your hyprland.lua.
+		3. Copy $share/loader.lua
+		   over hyprland.lua in this folder, then log out and in.
+		EOF
+		return 0
+	fi
+
+	backup="$config_dir/.kiro-before-layered-$(date +%Y%m%d-%H%M%S)"
+	mkdir -p "$backup" && cp -p "$config_dir/hyprland.lua" "$backup/" \
+		&& cp "$golden/hyprland.lua" "$config_dir/.kiro-fallback.lua" \
+		&& replace "$share/loader.lua" "$config_dir/hyprland.lua"
+}
+
+# Once layered, scripts/ and keybindings.txt here are still copies. An unedited older copy (its hash is in the
+# list) is replaced by the package's; a missing one is put back, since the autostart runs the scripts by path.
+# Edited files and links are never touched.
+refresh_files() {
+	layered && [ -f "$golden/hyprland.lua" ] || return 0
+	cmp -s "$golden/hyprland.lua" "$config_dir/.kiro-fallback.lua" \
+		|| replace "$golden/hyprland.lua" "$config_dir/.kiro-fallback.lua"
+	[ -e "$config_dir/custom.lua" ] || [ -L "$config_dir/custom.lua" ] \
+		|| replace "$golden/custom.lua" "$config_dir/custom.lua"
+	for new in "$golden"/scripts/*.sh "$golden/keybindings.txt"; do
+		[ -f "$new" ] || continue
+		old="$config_dir/${new#"$golden"/}"
+		[ -L "$old" ] && continue
+		if [ -e "$old" ]; then
+			cmp -s "$new" "$old" && continue
+			shipped "$old" || continue
+		fi
+		mkdir -p "${old%/*}" && replace "$new" "$old"
+	done
+}
+
+layer_defaults || true
+refresh_files || true
 
 exec uwsm start -e -D Hyprland -- start-hyprland -- --config "$HOME/.config/kiro-hyprland-caelestia/hyprland.lua" "$@"

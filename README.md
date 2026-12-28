@@ -32,6 +32,21 @@ entry, so it installs and runs **next to** the other Kiro editions without touch
 - `usr/share/wayland-sessions/kiro-hyprland-caelestia.desktop`: "Kiro Hyprland Caelestia" login entry
 - `usr/lib/systemd/user/mako.service.d/kiro-hyprland-caelestia.conf`: keeps mako from taking the notifications in this session
 
+## Your own changes
+
+Put them in `~/.config/kiro-hyprland-caelestia/custom.lua`. It is read after Kiro's
+defaults, so your settings win, and an update never touches the file. Examples are
+in it. To change a key Kiro already uses, `hl.unbind` it first.
+
+`hyprland.lua` in the same folder only loads Kiro's defaults from
+`/usr/share/kiro/kiro-hyprland-caelestia/kiro-hyprland-caelestia/`. That way a new key or a fix
+reaches you with the package update, at your next login.
+
+**Already using this edition?** At your next login your `hyprland.lua` is switched to
+the new way if you never edited it; the old file is kept in
+`.kiro-before-layered-<date>/`. If you did edit it, nothing changes, and
+`LAYERED-DEFAULTS.txt` in the folder says how to switch yourself.
+
 ## How to install
 
 On a Kiro system (the package repo is already wired into `pacman.conf`):

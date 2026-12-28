@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.28
+
+### Updates now reach people who already use this edition
+
+- **What Changed:** a new key or a fix in Kiro's Hyprland config reaches existing users with the package update, at their next login.
+  Until now it reached new installs only. Own changes go in the new `custom.lua`, which updates never touch.
+- **Technical Details:** same as `kiro-hyprland-dms` 26.12-07: the user's `hyprland.lua` is a short loader that reads the package's copy in
+  `/usr/share/kiro/kiro-hyprland-caelestia/`, then `custom.lua`, then `appearance.lua`. The session wrapper swaps it in at login only when the
+  user's file matches a version Kiro shipped, with a backup in `.kiro-before-layered-<date>/`; an edited file or a link stays, with a note.
+  Caelestia's own `shell.json` and `cli.json` are not part of this.
+- **Files Modified:** `usr/bin/kiro-hyprland-caelestia-session`, `usr/share/kiro-hyprland-caelestia/loader.lua`, `hyprland.lua`, `custom.lua`,
+  `README.md`, `CLAUDE.md`, `CHANGELOG.md`; recipe `PKGBUILD`
+
 ## 2026.12.26
 
 ### Super + Ctrl + Shift + V: Virtual Machine Tweak Tool

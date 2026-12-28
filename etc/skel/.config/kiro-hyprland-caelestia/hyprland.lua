@@ -464,9 +464,20 @@ bind("ALT + SHIFT + t", "Variety --trash", run("variety -t"))
 bind("ALT + SHIFT + f", "Variety --favorite", run("variety -f"))
 bind(mod .. " + CTRL + Space", "Variety wallpaper selector", run("variety --selector"))
 
+-- ── Your own changes ───────────────────────────────────────────────────────
+-- custom.lua in this folder is yours: Kiro never overwrites it, and what it sets wins over everything
+-- above. pcall: a missing or broken file never breaks the session; a broken one is reported on screen.
+do
+  local ok, err = pcall(require, "custom")
+  if not ok and not tostring(err):find("module 'custom' not found", 1, true) then
+    print("custom.lua: " .. tostring(err))
+    pcall(hl.notification.create, { text = "Kiro: custom.lua has an error: " .. tostring(err), timeout = 20000 })
+  end
+end
+
 -- ── Appearance overrides (keep these lines LAST) ─────────────────────────────
 -- Kirotux Hyprland Premium writes your look to appearance.lua in this folder; it only
 -- holds the values you changed there. No file = this edition's own look. Put your own
--- changes ABOVE these lines. pcall: a missing or broken file never breaks the session.
+-- changes in custom.lua. pcall: a missing or broken file never breaks the session.
 local ok, err = pcall(require, "appearance")
 if not ok and not tostring(err):find("module 'appearance' not found", 1, true) then print("appearance.lua: " .. tostring(err)) end

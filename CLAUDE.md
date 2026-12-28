@@ -9,6 +9,13 @@ evaluation, Gate 0 decisions and release state live in the internal
 
 ## Edition spec (the WM-variable matrix)
 - **Compositor:** Hyprland. Config taken from kiro-hyprland-noctalia (same look and Kiro keys), shell swapped.
+- **Layered defaults (2026-12-28):** edit Kiro's defaults in `etc/skel/.config/kiro-hyprland-caelestia/hyprland.lua` as before.
+  The recipe ships that file as the golden copy in `/usr/share/kiro/kiro-hyprland-caelestia/` and puts
+  `usr/share/kiro-hyprland-caelestia/loader.lua` in skel as `hyprland.lua`. The loader reads the golden copy, which reads the
+  user's `custom.lua`, then the Premium app's `appearance.lua`. The session wrapper swaps in the loader at login, only for a
+  file whose hash Kiro once shipped (`shipped-hashes.txt`, made from git history: commit before building). Never prepend the
+  golden folder to `package.path`: it holds a `custom.lua` too, which would hide the user's.
+  Not covered: Caelestia's own `~/.config/caelestia/` (`shell.json`, `cli.json`): one fixed path, written by the shell.
 - **Config language:** Lua (`hl.*`, Hyprland 0.55+), one file `etc/skel/.config/kiro-hyprland-caelestia/hyprland.lua`.
   Kiro's own config, **not** upstream's dots (Gate 0 N.9, 2026-11-09).
 - **Desktop shell:** `caelestia-shell` (Quickshell + compiled QML plugin): bar, launcher, dashboard, lock,
